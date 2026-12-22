@@ -3,10 +3,7 @@ import hometownHypeImage from "../assets/hometown_hype.png";
 import madeForTheOutdoorsImage from "../assets/made_for_the_outdoors.png";
 import agWeekImage from "../assets/ag-week.webp";
 
-// Use type: "external" for a new-tab link, or an embed type for the modal.
-// For the 2027 episode, change the final entry to type: "youtube" and set
-// url to the episode URL and embedUrl to https://www.youtube-nocookie.com/embed/VIDEO_ID.
-// Remove comingSoon and update action when the episode is ready.
+// Keep media on external sites to avoid third-party tracking through embeds.
 export const newsFeatures = [
   {
     id: "midwest-access",
@@ -24,7 +21,7 @@ export const newsFeatures = [
     title: "Ty's Ginseng Featured by Hometown Hype",
     thumbnail: hometownHypeImage,
     thumbnailAlt: "Ty's Ginseng featured by Hometown Hype",
-    type: "facebook-video",
+    type: "external",
     url: "https://www.facebook.com/reel/1091387323643780/",
     embedHref: "https://www.facebook.com/watch/?v=1091387323643780",
     action: "Watch the video",
@@ -46,7 +43,7 @@ export const newsFeatures = [
     title: "Ty's Ginseng – Made for the Outdoors",
     thumbnail: madeForTheOutdoorsImage,
     thumbnailAlt: "Ty's Ginseng featured on Made for the Outdoors",
-    type: "facebook-post",
+    type: "external",
     comingSoon: true,
     url: "https://www.facebook.com/madefortheoutdoors/posts/pfbid02iYUiaY1sbeS2kCrwEoQMyTheANrRY7Kr53cGPfbgFjFxPyNbYURPekFiD14C6Zvtl",
     action: "Coming soon",

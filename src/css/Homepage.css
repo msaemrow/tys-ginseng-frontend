@@ -66,6 +66,7 @@ main p {
 }
 
 .shop-now-btn {
+  color: white !important;
   background-color: #78be21 !important;
   margin-top: auto;
   width: 100%;

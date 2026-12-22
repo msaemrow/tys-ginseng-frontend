@@ -1,10 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { newsFeatures } from "./newsFeatures";
-import FeatureModal from "./FeatureModal";
 import "../css/InTheNews.css";
 
 export default function InTheNews() {
-  const [activeFeature, setActiveFeature] = useState(null);
   const carouselRef = useRef(null);
   const [canScroll, setCanScroll] = useState({ previous: false, next: false });
 
@@ -57,26 +55,15 @@ export default function InTheNews() {
       </div>
       <div className="news-grid" id="news-carousel" ref={carouselRef} role="region" aria-label="News features" tabIndex={0}>
         {newsFeatures.map((feature) => {
-          const external = feature.type === "external";
           const comingSoon = feature.comingSoon;
-          const Card = external && !comingSoon ? "a" : "button";
+          const Card = !comingSoon ? "a" : "button";
           return (
             <Card
               key={feature.id}
               className="news-card"
               {...(comingSoon
                 ? { type: "button", disabled: true }
-                : external
-                  ? {
-                      href: feature.url,
-                      target: "_blank",
-                      rel: "noopener noreferrer",
-                    }
-                  : {
-                      type: "button",
-                      onClick: () => setActiveFeature(feature),
-                      "aria-haspopup": "dialog",
-                    })}
+                : { href: feature.url, target: "_blank", rel: "noopener noreferrer" })}
             >
               <img
                 src={feature.thumbnail}
@@ -91,10 +78,10 @@ export default function InTheNews() {
                 <span className="news-action">
                   {feature.action}{" "}
                   {!comingSoon && (
-                    <span aria-hidden="true">{external ? "↗" : "▶"}</span>
+                    <span aria-hidden="true">↗</span>
                   )}
                 </span>
-                {external && !comingSoon && (
+                {!comingSoon && (
                   <span className="visually-hidden"> (opens in a new tab)</span>
                 )}
               </span>
@@ -102,12 +89,6 @@ export default function InTheNews() {
           );
         })}
       </div>
-      {activeFeature && (
-        <FeatureModal
-          feature={activeFeature}
-          onClose={() => setActiveFeature(null)}
-        />
-      )}
     </section>
   );
 }
