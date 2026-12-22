@@ -15,7 +15,6 @@ export function PrivacyPolicy() {
 
       <h2>Information we collect and use</h2>
       <p>When you contact us or sign up for our newsletter, we receive the information you choose to provide, such as your name, email address, and message. We use this information to respond to you and send updates you request. You can unsubscribe from newsletters using the link in those emails.</p>
-      <p>We have disabled Google Analytics and Microsoft Clarity, including click tracking, heatmaps, and session recordings.</p>
 
       <h2>Service providers and external websites</h2>
       <p>Information is processed by providers that support our website and newsletter services. Our shopping and newsletter links may take you to external services, including Barn2Door and Mailchimp. Information you submit on those services is subject to their privacy policies.</p>
@@ -38,10 +37,9 @@ export function CookiesPolicy() {
       </Helmet>
       <h1 id="cookies-title">Cookies Policy</h1>
       <p className="policy-updated">Last updated: December 21, 2026</p>
-      <p>We have disabled analytics for all visitors, including those who previously opted in.</p>
 
       <h2>What are cookies?</h2>
-      <p>Cookies are small files stored in your browser when you visit a website. They can help a website recognize a browser and measure activity across visits. Similar technologies, such as local storage, can save information on your device.</p>
+      <p>Cookies are small files stored in your browser when you visit a website. Similar technologies, such as local storage, can save information on your device.</p>
 
       <h2>How we use cookies and browser storage</h2>
       <ul>
@@ -49,7 +47,6 @@ export function CookiesPolicy() {
       </ul>
 
       <h2>Managing cookies</h2>
-      <p>When you visit, the site attempts to delete old Google Analytics and Microsoft Clarity cookies it can access, along with your previous cookie preference.</p>
       <p>You can use your browser&apos;s privacy settings to block or delete cookies and clear local storage. Blocking storage may affect features such as remembering your cart or administrator sign-in. Deleting cookies alone does not prevent them from being set again on a later visit.</p>
 
       <h2>External services</h2>
