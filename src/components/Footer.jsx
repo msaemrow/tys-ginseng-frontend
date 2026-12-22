@@ -2,7 +2,6 @@ import { Link } from "react-router-dom";
 import "../css/Footer.css";
 import Logo from "../assets/TysGinsengLogo.png";
 import { EMAIL_SIGN_UP_LINK } from "../constants";
-import { showCookieSettings } from "../utils/cookieConsent";
 
 const Footer = () => {
   return (
@@ -63,7 +62,6 @@ const Footer = () => {
         <nav aria-label="Legal" className="footer-policy-links">
           <Link to="/privacy-policy">Privacy Policy</Link>
           <Link to="/cookies-policy">Cookies Policy</Link>
-          <button type="button" onClick={showCookieSettings}>Cookie Settings</button>
         </nav>
       </div>
     </footer>

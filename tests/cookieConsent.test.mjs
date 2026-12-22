@@ -5,7 +5,7 @@ import { createContext, runInContext } from "node:vm";
 
 // Exercise the application's consent lifecycle with browser/provider boundaries
 // mocked. No requests are sent to real analytics services during these tests.
-function setup({ valid = false, accepted = false } = {}) {
+function setup({ enabled = false, valid = false, accepted = false } = {}) {
   const state = { valid, accepted, scripts: [], cleared: [], reloads: 0, runs: 0 };
   const context = createContext({
     CookieConsent: {
@@ -29,13 +29,13 @@ function setup({ valid = false, accepted = false } = {}) {
     const source = readFileSync(new URL(`../src/utils/${file}`, import.meta.url), "utf8")
       .replace(/^import .*;\n/gm, "")
       .replace(/^export /gm, "");
-    runInContext(source, context);
+    runInContext(enabled ? source.replace("const ANALYTICS_ENABLED = false", "const ANALYTICS_ENABLED = true") : source, context);
   }
   return { state, context };
 }
 
 test("first visit and rejection never load analytics or queue events", async () => {
-  const { state, context } = setup();
+  const { state, context } = setup({ enabled: true });
   await context.initializeCookieConsent();
   context.trackEvent("before_choice");
   assert.equal(state.scripts.length, 0);
@@ -54,7 +54,7 @@ test("first visit and rejection never load analytics or queue events", async () 
 });
 
 test("acceptance loads both tools once and allows analytics events", async () => {
-  const { state, context } = setup();
+  const { state, context } = setup({ enabled: true });
   await context.initializeCookieConsent();
   state.valid = true;
   state.accepted = true;
@@ -77,7 +77,7 @@ test("acceptance loads both tools once and allows analytics events", async () =>
 
 test("returning visitors retain their accepted or rejected choice", async () => {
   for (const accepted of [true, false]) {
-    const { state, context } = setup({ valid: true, accepted });
+    const { state, context } = setup({ enabled: true, valid: true, accepted });
     await context.initializeCookieConsent();
     assert.equal(state.scripts.length, accepted ? 2 : 0);
     assert.equal(state.reloads, 0);
@@ -85,7 +85,7 @@ test("returning visitors retain their accepted or rejected choice", async () => 
 });
 
 test("withdrawing consent disables events, clears cookies, and reloads", async () => {
-  const { state, context } = setup({ valid: true, accepted: true });
+  const { state, context } = setup({ enabled: true, valid: true, accepted: true });
   await context.initializeCookieConsent();
   state.accepted = false;
   state.config.onChange();
@@ -101,10 +101,22 @@ test("withdrawing consent disables events, clears cookies, and reloads", async (
 });
 
 test("settings can be reopened and HTML contains no unconditional trackers", async () => {
-  const { state, context } = setup();
+  const { state, context } = setup({ enabled: true });
   await context.initializeCookieConsent();
   context.showCookieSettings();
   assert.equal(state.preferencesShown, true);
   const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
   assert.doesNotMatch(html, /googletagmanager\.com|clarity\.ms\/tag|gtag\(/);
+});
+
+test("production disables tracking even with prior consent", async () => {
+  for (const accepted of [true, false]) {
+    const { state, context } = setup({ valid: accepted, accepted });
+    await context.initializeCookieConsent();
+    assert.equal(state.runs, 0);
+    assert.equal(state.scripts.length, 0);
+    assert.ok(state.cleared[0].includes("tys_cookie_consent"));
+    context.window.gtag = context.window.clarity = () => assert.fail("unexpected event");
+    context.trackEvent("shop_now_click");
+  }
 });

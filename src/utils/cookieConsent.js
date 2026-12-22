@@ -2,6 +2,7 @@ import * as CookieConsent from "vanilla-cookieconsent";
 import "vanilla-cookieconsent/dist/cookieconsent.css";
 import "../css/CookieConsent.css";
 
+const ANALYTICS_ENABLED = false;
 const GOOGLE_ID = "G-L71GPQK2FL";
 const CLARITY_ID = "y1c5jo0hyq";
 const analyticsCookies = [/^_ga(?:_|$)/, "_gid", /^_gat/, "_clck", "_clsk"];
@@ -9,7 +10,7 @@ let initialization;
 let analyticsStarted = false;
 
 export function hasAnalyticsConsent() {
-  return CookieConsent.validConsent() && CookieConsent.acceptedCategory("analytics");
+  return ANALYTICS_ENABLED && CookieConsent.validConsent() && CookieConsent.acceptedCategory("analytics");
 }
 
 function loadAnalyticsScript(src) {
@@ -66,6 +67,10 @@ function updateAnalyticsConsent() {
 }
 
 export function initializeCookieConsent() {
+  if (!ANALYTICS_ENABLED) {
+    CookieConsent.eraseCookies([...analyticsCookies, "tys_cookie_consent"], "/", window.location.hostname);
+    return;
+  }
   // React StrictMode mounts effects twice; initialize the manager only once.
   if (initialization) return initialization;
   initialization = CookieConsent.run({
@@ -131,5 +136,5 @@ export function initializeCookieConsent() {
 }
 
 export function showCookieSettings() {
-  CookieConsent.showPreferences();
+  if (ANALYTICS_ENABLED) CookieConsent.showPreferences();
 }
